@@ -652,6 +652,99 @@ details.why p { margin-top: 6px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+/* One-screen workout: bar, strip, exercise, controls */
+html { --z: 1; }
+html[data-size="large"] { --z: 1.15; }
+html[data-size="xl"] { --z: 1.3; }
+.wk { display: grid; grid-template-rows: auto auto auto minmax(0, 1fr) auto; gap: 8px; max-width: 680px; margin: 0 auto; }
+.wk.is-fb { grid-template-rows: auto auto auto minmax(0, 1fr); }
+.wk-bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 6px; align-items: center; }
+.wk-icon { width: 38px; height: 38px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 10px; display: inline-grid; place-items: center; padding: 0; flex: none; }
+.wk-icon:disabled { opacity: .35; }
+.wk-icon .ico { width: 20px; height: 20px; }
+.wk-title { min-width: 0; line-height: 1.2; }
+.wk-title strong { display: block; font: 800 19px/1.15 var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wk-title span { display: block; font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wk-prog { height: 4px; border-radius: 99px; background: var(--sunk); overflow: hidden; }
+.wk-prog i { display: block; height: 100%; background: var(--ok); }
+.wk-strip { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px; align-items: center; }
+.wk-strip .wk-steps { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 6px; padding: 4px 2px; scroll-behavior: smooth; }
+.wk-strip .wk-steps::-webkit-scrollbar { display: none; }
+.wk-strip .wk-grp { flex-wrap: nowrap; flex: none; }
+.wk-strip .wk-dot { min-width: 32px; height: 32px; flex: none; }
+.wk-card { min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; touch-action: pan-y; }
+.wk-card.is-done { border-color: var(--ok); }
+.wk-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: start; }
+.wk-ctx { font: 700 11.5px/1.3 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--brand-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wk-name { font: 800 22px/1.15 var(--font-display); margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.wk-tick { color: var(--ok); }
+.wk-more { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--brand); background: var(--surface); color: var(--brand); display: grid; place-items: center; padding: 0; }
+.wk-more .ico { width: 22px; height: 22px; stroke-width: 2.6; }
+.wk-more:hover { background: var(--brand); color: var(--on-brand); }
+.wk-media { min-height: 96px; background: var(--media); border-radius: 10px; overflow: hidden; display: grid; }
+.wk-media > svg, .wk-media .ph { width: 100%; height: 100%; }
+.wk-stats { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; margin: 0; }
+.wk-stats div { min-width: 0; }
+.wk-stats dt { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.wk-stats dd { margin: 1px 0 0; font: 800 18px/1.15 var(--font-display); color: var(--brand); font-variant-numeric: tabular-nums; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.wk-stats dd.long { font: 700 14.5px/1.2 var(--font-body); -webkit-line-clamp: 3; overflow-wrap: normal; }
+.wk-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px 12px; flex-wrap: wrap; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+.wk-meta .wk-sets { display: inline-flex; align-items: center; gap: 8px; }
+.wk-meta .pip { width: 14px; height: 14px; }
+.wk-diff { margin-left: auto; font-size: 12.5px; font-weight: 600; color: var(--ink); padding: 3px 9px 3px 8px; border-radius: 999px; background: var(--sunk); border-left: 5px solid var(--muted); }
+.wk-diff b { font-size: 14px; }
+.wk-diff.d1 { border-left-color: var(--d1); } .wk-diff.d2 { border-left-color: var(--d2); } .wk-diff.d3 { border-left-color: var(--d3); } .wk-diff.d4 { border-left-color: var(--d4); } .wk-diff.d5 { border-left-color: var(--d5); }
+.wk-dock { display: grid; gap: 8px; }
+.wk-dock .btn.huge { padding: 13px 16px; font-size: 18px; }
+.wk-row { display: flex; gap: 8px; }
+.wk-row .btn { padding: 10px 12px; font-size: 15px; justify-content: center; }
+.wk-row .btn.grow { flex: 1 1 auto; min-width: 0; }
+.wk-row .btn.sq { flex: none; flex-direction: column; gap: 1px; padding: 5px 8px; min-width: 58px; font-size: 11px; line-height: 1.1; }
+.wk-row .btn.sq .ico { width: 18px; height: 18px; }
+.wk-scroll { min-height: 0; overflow-y: auto; display: grid; gap: 14px; align-content: start; }
+.wk-dock .rest { padding: 10px 12px; gap: 8px 12px; }
+.wk-dock .rest-ring { width: 62px; height: 62px; }
+.wk-dock .rest-left { font-size: 32px; }
+.wk-dock .rest-btns button { padding: 7px 10px; }
+/* guided panel and tempo count: big number beside its label */
+.guide { justify-items: stretch; text-align: left; padding: 10px 12px; gap: 8px; }
+.guide.ph-rest { padding: 8px 10px; }
+.g-main { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 14px; align-items: center; }
+.g-num, .tp-count { font: 800 54px/1 var(--font-display); font-variant-numeric: tabular-nums; min-width: 1.4ch; text-align: center; }
+.g-lab, .tp-phase { font: 800 22px/1.1 var(--font-display); color: var(--brand); }
+.g-sub { color: var(--muted); font-size: 13.5px; max-width: none; margin-top: 2px; }
+.g-txt { display: grid; gap: 3px; min-width: 0; }
+.g-ctl { justify-content: stretch; margin-top: 0; }
+.g-ctl .btn { flex: 1 1 0; justify-content: center; padding: 9px 8px; font-size: 14.5px; }
+.tempo { justify-items: stretch; text-align: left; padding: 0; gap: 8px; border: 0; background: none; }
+.wk-dock > .tempo { border: 2px solid var(--brand-2); background: var(--brand-soft); padding: 10px 12px; border-radius: 14px; }
+.tp-seq { justify-content: flex-start; }
+.tp-seq span { padding: 2px 8px; font-size: 12px; }
+.tp-rep { font-size: 13.5px; }
+/* the "+" sheet slides up from the bottom on phones */
+@media (max-width: 600px) {
+  .scrim.sheet-scrim { align-items: flex-end; padding: 0; }
+  .modal.sheet { width: 100%; max-height: calc(90dvh / var(--z)); border-radius: 18px 18px 0 0; padding-bottom: env(safe-area-inset-bottom); }
+}
+/* Phones: the session fills exactly one screen; the app header and footer step aside */
+@media (max-width: 760px) {
+  html[data-focus] .top { display: none; }
+  html[data-focus] main { padding: 0; }
+  html[data-focus] main > .wrap { padding: 0; }
+  html[data-focus] .wk { height: calc(100dvh / var(--z)); padding: max(8px, env(safe-area-inset-top)) 12px max(10px, env(safe-area-inset-bottom)); }
+  html[data-focus] .wk-dock .rest-len { display: none; }
+}
+html[data-focus] .foot { display: none; }
+@media (min-width: 761px) {
+  html[data-focus] main { padding: 16px 0 20px; }
+  .wk-media { height: clamp(180px, 36vh, 400px); }
+}
+@media (max-height: 600px) and (max-width: 760px) {
+  .wk-name { font-size: 18px; }
+  .wk-card { gap: 7px; padding: 10px 12px; }
+  .wk-dock .btn.huge { padding: 11px 14px; font-size: 17px; }
+}
+
 </style>
 </head>
 <body>
@@ -936,6 +1029,11 @@ const ICONS = {
   stop: '<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/>',
   voice: '<path d="M4.5 5h15v10.5h-8.5L6.5 19v-3.5h-2z"/><path d="M8.5 9.5h7M8.5 12h4.5"/>',
   bell: '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+  back: '<path d="M15 5l-7 7 7 7"/>',
+  chevL: '<path d="M14.5 6l-6 6 6 6"/>',
+  chevR: '<path d="M9.5 6l6 6-6 6"/>',
+  plus: '<path d="M12 5.5v13M5.5 12h13"/>',
+  tempo: '<path d="M9.2 3.5h5.6L19 20.5H5z"/><path d="M12 16.5l4.5-8"/><path d="M8 16.5h8"/>',
   archive: '<rect x="3.5" y="4" width="17" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/>',
   restore: '<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9"/><path d="M4.5 4.5V9H9"/>',
 };
@@ -1702,27 +1800,26 @@ function goStep(c, i) {
   render();
 }
 function guidePanel(st, f) {
-  const g = S.guide, now = Date.now(), cur = f[st.step], e = cur && ex(cur.it.exerciseId);
+  const g = S.guide, now = Date.now(), cur = f[st.step];
   let body = '';
   if (g.phase === 'count') {
     const pre = now < g.beginAt;
-    body = `<div class="g-lab" id="g-lab">${pre ? 'Set done' : 'Get ready'}</div><div class="g-num" id="g-num">${pre ? '✓' : Math.max(1, Math.ceil((g.endAt - now) / 1000))}</div>`;
+    body = `<div class="g-main"><div class="g-num" id="g-num">${pre ? '✓' : Math.max(1, Math.ceil((g.endAt - now) / 1000))}</div><div class="g-txt"><div class="g-lab" id="g-lab">${pre ? 'Set done' : 'Get ready'}</div>${cur && volShort(cur.it) ? `<p class="g-sub">${esc(volShort(cur.it))}</p>` : ''}</div></div>`;
   } else if (g.phase === 'work' && S.tempo) body = tempoPanel();
   else if (g.phase === 'work' && g.plan && g.plan.kind === 'est') {
     const ms = Math.max(0, g.endAt - now);
-    body = `<div class="g-lab">Go</div><div class="g-num" id="g-num">${mmss(Math.ceil(ms / 1000))}</div><div class="tp-bar"><i id="g-bar" style="width:${((1 - ms / (g.plan.secs * 1000)) * 100).toFixed(1)}%"></i></div>
-      <p class="g-sub">About ${g.plan.secs} s for ${esc(cur.it.reps)}${/\d$/.test(String(cur.it.reps)) ? ' reps' : ''}. Tap Done if you finish sooner.</p>`;
+    body = `<div class="g-main"><div class="g-num" id="g-num">${mmss(Math.ceil(ms / 1000))}</div><div class="g-txt"><div class="g-lab">Go</div><p class="g-sub">About ${g.plan.secs} s for ${esc(cur.it.reps)}${/\d$/.test(String(cur.it.reps)) ? ' reps' : ''}. Tap Done if you finish sooner.</p></div></div>
+      <div class="tp-bar"><i id="g-bar" style="width:${((1 - ms / (g.plan.secs * 1000)) * 100).toFixed(1)}%"></i></div>`;
   } else if (g.phase === 'work') {
-    body = `<div class="g-lab">Go</div><div class="g-num" id="g-num">${mmss(Math.floor((now - g.startedAt) / 1000))}</div><p class="g-sub">Tap Done when you’ve finished${cur.it.reps ? ' the ' + esc(cur.it.reps) : ''}.</p>`;
-  } else if (g.phase === 'rest') {
-    body = `<div class="g-lab">Rest</div><p class="g-sub">Up next: ${esc(e ? e.name : '')}${volShort(cur.it) ? ' · ' + esc(volShort(cur.it)) : ''}. It starts by itself when the rest is over.</p>`;
+    body = `<div class="g-main"><div class="g-num" id="g-num">${mmss(Math.floor((now - g.startedAt) / 1000))}</div><div class="g-txt"><div class="g-lab">Go</div><p class="g-sub">Tap Done when you’ve finished${cur.it.reps ? ' the ' + esc(cur.it.reps) : ''}.</p></div></div>`;
   }
+  // During a rest the rest timer just above shows the countdown and what comes next.
   const ctl = `<div class="g-ctl">
     ${g.paused ? `<button type="button" class="btn primary" data-act="g-resume">${ico('play')}Resume</button>` : `<button type="button" class="btn" data-act="g-pause">${ico('pause')}Pause</button>`}
     ${g.phase === 'work' && !g.paused ? `<button type="button" class="btn primary" data-act="g-done">${ico('check')}Done</button>` : ''}
-    ${g.phase === 'rest' ? '' : `<button type="button" class="btn ghost" data-act="g-skip">${ico('skip')}Skip exercise</button>`}
+    ${g.phase === 'rest' ? '' : `<button type="button" class="btn ghost" data-act="g-skip">${ico('skip')}Skip</button>`}
     <button type="button" class="btn ghost" data-act="g-stop">${ico('stop')}Stop</button></div>`;
-  return `<div class="guide ${g.paused ? 'paused' : ''}" role="status">${g.paused ? '<div class="g-paused">Paused</div>' : ''}${body}${ctl}</div>`;
+  return `<div class="guide ph-${g.phase} ${g.paused ? 'paused' : ''}" role="status">${g.paused ? '<div class="g-paused">Paused</div>' : ''}${body}${ctl}</div>`;
 }
 function startRest(label, secs = S.prefs.rest) { S.aSession.rest = { endAt: Date.now() + secs * 1000, total: secs, label }; ensureTicker(); }
 function ensureTicker() { if (!ticker) ticker = setInterval(tick, 100); }
@@ -1833,12 +1930,10 @@ function restPanel(st, dock) {
 }
 function tempoPanel() {
   const t = S.tempo, s = tempoState(Date.now());
-  return `<div class="tempo">
-    ${t.hold ? '' : `<div class="tp-seq">${t.phases.map((ph, i) => `<span data-i="${i}" class="${!s.ready && s.i === i ? 'on' : ''}">${esc(ph.label)} ${ph.secs}</span>`).join('')}</div>`}
-    <div class="tp-phase" id="tp-phase">${s.ready ? 'Get ready' : esc(s.label || '')}</div>
-    <div class="tp-count" id="tp-count">${s.ready || (s.count ? countText(t, s.count) : '')}</div>
-    <div class="tp-bar"><i id="tp-bar" style="width:${s.frac ? (s.frac * 100).toFixed(0) : 0}%"></i></div>
-    <div class="tp-rep" id="tp-rep">${repText(t, s)}</div></div>`;
+  return `<div class="tempo"><div class="g-main"><div class="tp-count" id="tp-count">${s.ready || (s.count ? countText(t, s.count) : '')}</div>
+    <div class="g-txt"><div class="tp-phase" id="tp-phase">${s.ready ? 'Get ready' : esc(s.label || '')}</div><div class="tp-rep" id="tp-rep">${repText(t, s)}</div>
+    ${t.hold ? '' : `<div class="tp-seq">${t.phases.map((ph, i) => `<span data-i="${i}" class="${!s.ready && s.i === i ? 'on' : ''}">${esc(ph.label)} ${ph.secs}</span>`).join('')}</div>`}</div></div>
+    <div class="tp-bar"><i id="tp-bar" style="width:${s.frac ? (s.frac * 100).toFixed(0) : 0}%"></i></div></div>`;
 }
 function sessionHead(p, s, st, total, done, steps) {
   const named = blocksOf(s).some(b => b.name);
@@ -1891,9 +1986,16 @@ function vASession() {
   </section>`;
 }
 
+function statRow(x) {
+  const cells = [['Reps', x.reps], ['Tempo', x.tempo], ['Sets', x.sets], ['Load', x.load]].filter(([, v]) => String(v || '').trim());
+  return cells.length ? `<dl class="wk-stats">${cells.map(([k, v]) => `<div><dt>${k}</dt><dd class="${String(v).trim().length > 7 ? 'long' : ''}">${esc(v)}</dd></div>`).join('')}</dl>` : '';
+}
+const diffBadge = n => n ? `<span class="wk-diff ${diffBand(n)}" title="Difficulty for you, set by ${esc(coach())}: ${DIFF_LABELS[n].toLowerCase()}">Difficulty <b>${n}</b>/10</span>` : '';
+// One exercise per screen: a slim session bar, the exercise strip, the exercise (name, photos, key numbers)
+// and the controls at the bottom. The rest of the detail is one tap away under "+".
 function vWorkout(st, p, s, f, total, done) {
   st.step = Math.min(Math.max(0, Number(st.step) || 0), total);
-  const step = st.step, head = sessionHead(p, s, st, total, done, true);
+  const step = st.step;
   const dots = `<nav class="wk-steps" id="wk-steps" aria-label="Exercises in this session">${blocksOf(s).map((b, bi) => {
       const idx = groupOf(f, bi); if (!idx.length) return '';
       return `<div class="wk-grp ${f[idx[0]].ss ? 'ss' : ''}" ${b.name ? `role="group" aria-label="${esc(b.name)}"` : ''}>${idx.map(i => {
@@ -1901,48 +2003,46 @@ function vWorkout(st, p, s, f, total, done) {
         return `<button type="button" class="wk-dot ${cls}" data-act="wk-go" data-i="${i}" aria-label="Exercise ${i + 1}: ${esc(ex(f[i].it.exerciseId)?.name || 'removed')}${st.done[i] ? ', done' : ''}" ${i === step ? 'aria-current="step"' : ''}>${st.done[i] ? '✓' : i + 1}</button>`;
       }).join('')}</div>`;
     }).join('')}<button type="button" class="wk-dot ${step === total ? 'on' : ''}" data-act="wk-go" data-i="${total}" aria-label="How the session felt" ${step === total ? 'aria-current="step"' : ''}>${face(st.rating || 4)}</button></nav>`;
+  const bar = `<div class="wk-bar">
+      <button type="button" class="wk-icon" data-act="a-back" aria-label="Back to ${esc(p.title)}" title="Back">${ico('back')}</button>
+      <div class="wk-title"><strong>${esc(s.name)}</strong><span>${esc(progShort(p.title))} · ${done} of ${total} done${S.wakeOn ? ' · screen stays on' : ''}</span></div>
+      <button type="button" class="wk-icon" data-act="pref" data-k="layout" data-v="list" aria-label="Show the whole session as a list" title="Full list">${ico('list')}</button>
+      <button type="button" class="wk-icon" data-act="display" aria-label="Display settings" title="Display settings">${ico('sliders')}</button>
+    </div>
+    <div class="wk-prog" role="progressbar" aria-label="Exercises done" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}"><i style="width:${total ? (done / total * 100).toFixed(1) : 0}%"></i></div>
+    <div class="wk-strip"><button type="button" class="wk-icon" data-act="wk-prev" aria-label="Previous exercise" ${step === 0 ? 'disabled' : ''}>${ico('chevL')}</button>${dots}<button type="button" class="wk-icon" data-act="wk-next" aria-label="${step + 1 < total ? 'Next exercise' : 'How the session felt'}" ${step >= total ? 'disabled' : ''}>${ico('chevR')}</button></div>`;
   if (step >= total) {
-    return `<section class="page">${head}${dots}${restPanel(st)}
+    return `<section class="wk is-fb" id="wk" aria-label="${esc(s.name)}">${bar}<div class="wk-scroll">${restPanel(st)}
       <p>${done === total ? `All ${total} exercises done. Well done.` : `${done} of ${total} exercises marked done.`} <button type="button" class="back" style="display:inline" data-act="wk-go" data-i="${Math.max(0, total - 1)}">← Back to the exercises</button></p>
-      ${fbPanel(st)}</section>`;
+      ${fbPanel(st)}</div></section>`;
   }
   const cur = f[step], it = cur.it, e = ex(it.exerciseId), n = setsOf(it), k = Math.min(n, st.sets[step] || 0), isDone = !!st.done[step];
-  let ctx = '';
-  if (cur.ss) {
-    const ri = roundInfo(f, st, cur.bi);
-    ctx = `<p class="wk-ctx">${esc(cur.name)} · exercise ${cur.k + 1} of ${cur.size}${ri.rounds > 1 ? ` · round ${ri.round} of ${ri.rounds}` : ''}<br><span>Do the ${cur.size} exercises back to back, then rest.</span></p>`;
-  } else if (cur.name) ctx = `<p class="wk-ctx">${esc(cur.name)}</p>`;
+  const ri = cur.ss ? roundInfo(f, st, cur.bi) : null;
+  const ctx = cur.ss ? `${cur.name} · ${cur.k + 1} of ${cur.size}${ri.rounds > 1 ? ` · Round ${ri.round} of ${ri.rounds}` : ''}` : cur.name ? `${cur.name} · Exercise ${step + 1} of ${total}` : `Exercise ${step + 1} of ${total}`;
   const hold = holdSecs(it.reps), tp = !hold && parseTempo(it.tempo), counting = S.tempo && S.tempo.j === step;
   const unit = cur.ss ? 'Round' : 'Set';
-  const label = isDone ? (step + 1 < total ? 'Next exercise →' : `Tell ${coach()} how it felt →`) : n > 1 ? `${unit} ${k + 1} of ${n} done` : 'Done';
-  const notes = it.notes && it.notes.length ? it.notes : (e && e.steps) || [];
+  const setLabel = n > 1 ? `${unit} ${k + 1} of ${n} done` : 'Done';
   const guided = !!S.guide;
   const anyDone = f.some((_, i) => st.done[i] || st.sets[i]);
-  const start = guided ? '' : `<div class="g-start"><button type="button" class="btn primary huge" data-act="g-start">${ico('play')}${anyDone ? `Start from exercise ${step + 1}` : 'Start session'}</button>
-    <p class="hint">${ico('bell')} Counts you in for 3 seconds, times each set${S.prefs.voice ? ', tells you what’s next' : ''} and rings a bell when the set is done. Rests and the next exercise start by themselves.</p></div>`;
-  return `<section class="page">${head}${dots}${start}${restPanel(st)}
+  let dock;
+  if (guided) dock = (S.guide.phase === 'rest' ? restPanel(st) : '') + guidePanel(st, f);
+  else if (st.rest) dock = restPanel(st);
+  else if (counting) dock = `${tempoPanel()}<div class="wk-row"><button type="button" class="btn" data-act="tp-stop">${ico('stop')}Stop</button><button type="button" class="btn primary grow" data-act="wk-set">${ico('check')}${esc(setLabel)}</button></div>`;
+  else if (isDone) dock = `<button type="button" class="btn primary huge is-ok" data-act="wk-next">${step + 1 < total ? 'Next exercise' : `Tell ${esc(coach())} how it felt`}${ico('chevR')}</button><div class="wk-row"><button type="button" class="btn ghost" data-act="wk-undo">Undo done</button></div>`;
+  else dock = `<button type="button" class="btn primary huge" data-act="g-start">${ico('play')}${anyDone ? `Start from exercise ${step + 1}` : 'Start session'}</button>
+    <div class="wk-row"><button type="button" class="btn grow" data-act="wk-set">${ico('check')}${esc(setLabel)}</button>
+      <button type="button" class="btn sq" data-act="rest-start" aria-label="Rest ${S.prefs.rest} seconds" title="Rest ${S.prefs.rest} s">${ico('timer')}<span>${S.prefs.rest < 60 ? S.prefs.rest + 's' : mmss(S.prefs.rest)}</span></button>
+      ${tp || hold ? `<button type="button" class="btn sq" data-act="tp-start" aria-label="${hold ? 'Time the hold' : 'Count the tempo ' + esc(tp.text)}" title="${hold ? 'Time the hold' : 'Count the tempo'}">${ico(hold ? 'timer' : 'tempo')}<span>${hold ? esc(hold >= 60 ? mmss(hold) : hold + 's') : esc(tp.text)}</span></button>` : ''}</div>`;
+  const meta = (n > 1 ? `<span class="wk-sets"><span class="pips" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<i class="pip ${i < k ? 'on' : ''}"></i>`).join('')}</span>${k} of ${n} ${unit.toLowerCase()}s done</span>` : '') + (e ? diffBadge(diffOf(S.asAthlete, it.exerciseId)) : '');
+  return `<section class="wk" id="wk" aria-label="${esc(s.name)}">${bar}
     <article class="wk-card ${isDone ? 'is-done' : ''}" id="wk-card" aria-labelledby="wk-name">
-      ${ctx}
-      <div class="exc-head"><span class="lane-no big" aria-hidden="true">${isDone ? '✓' : step + 1}</span><div><h2 class="exc-name" id="wk-name">${esc(e ? e.name : 'Exercise removed')}</h2>${e && e.equipment && e.equipment !== 'None' ? `<p class="exc-works">You need: ${esc(e.equipment)}</p>` : ''}</div></div>
-      ${guided ? guidePanel(st, f) : ''}
-      ${e ? `<div class="media">${media(e)}</div>` : ''}
-      ${volume(it)}
-      ${e ? diffMeter(diffOf(S.asAthlete, it.exerciseId)) : ''}
-      ${n > 1 ? `<div class="wk-sets"><span class="pips" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<i class="pip ${i < k ? 'on' : ''}"></i>`).join('')}</span><span>${k} of ${n} ${unit.toLowerCase()}s done</span></div>` : ''}
-      ${counting && !guided ? tempoPanel() : ''}
-      ${guided ? '' : `<div class="wk-main">
-        <button type="button" class="btn primary huge ${isDone ? 'is-ok' : ''}" data-act="${isDone ? 'wk-next' : 'wk-set'}">${esc(label)}</button>
-        <div class="wk-sub">
-          ${(tp || hold) && !isDone ? (counting ? `<button type="button" class="btn" data-act="tp-stop">${hold ? 'Stop the hold timer' : 'Stop the tempo count'}</button>` : `<button type="button" class="btn" data-act="tp-start">${hold ? `▶ Time the hold (${esc(hold >= 60 ? mmss(hold) : hold + ' s')})` : `▶ Count the tempo (${esc(tp.text)})`}</button>`) : ''}
-          ${!st.rest && !isDone ? `<button type="button" class="btn ghost" data-act="rest-start">${ico('timer')}Rest ${S.prefs.rest} s</button>` : ''}
-          ${isDone ? '<button type="button" class="btn ghost" data-act="wk-undo">Undo done</button>' : n > 1 ? '<button type="button" class="btn ghost" data-act="wk-done">Mark whole exercise done</button>' : ''}
-        </div>
-      </div>`}
-      ${notes.length ? `<div class="info"><div><h3>What to focus on</h3><ul class="focus">${notes.map(x => `<li><span>${esc(x)}</span></li>`).join('')}</ul></div></div>` : ''}
-      ${e && e.targets ? `<div class="info"><div><h3>Works</h3><p>${esc(e.targets)}</p></div></div>` : ''}
-      ${e && e.why ? `<details class="why"><summary>Why it matters</summary><p>${esc(e.why)}</p></details>` : ''}
-      <div class="wk-nav"><button type="button" class="btn" data-act="wk-prev" ${step === 0 ? 'disabled' : ''}>← Previous</button><button type="button" class="btn" data-act="wk-next">${step + 1 < total ? 'Next →' : 'Finish →'}</button></div>
+      <div class="wk-head"><div class="wk-head-t"><p class="wk-ctx">${esc(ctx)}</p><h2 class="wk-name" id="wk-name">${isDone ? '<span class="wk-tick" aria-label="Done">✓</span> ' : ''}${esc(e ? e.name : 'Exercise removed')}</h2></div>
+        ${e ? `<button type="button" class="wk-more" data-act="ex-more" aria-label="More about this exercise" title="More about this exercise">${ico('plus')}</button>` : ''}</div>
+      <div class="wk-media">${e ? media(e) : ''}</div>
+      ${statRow(it)}
+      ${meta ? `<div class="wk-meta">${meta}</div>` : ''}
     </article>
+    <div class="wk-dock">${dock}</div>
   </section>`;
 }
 
@@ -1954,8 +2054,8 @@ function vADone() {
 }
 
 /* ---------- modals ---------- */
-function modalShell(title, body, foot, wide) {
-  return `<div class="scrim" data-act="scrim"><div class="modal ${wide ? 'wide' : ''}" role="dialog" aria-modal="true" aria-labelledby="m-title">
+function modalShell(title, body, foot, wide, cls = '') {
+  return `<div class="scrim ${cls ? cls + '-scrim' : ''}" data-act="scrim"><div class="modal ${wide ? 'wide' : ''} ${cls}" role="dialog" aria-modal="true" aria-labelledby="m-title">
     <div class="modal-head"><div>${title}</div><button type="button" class="x" aria-label="Close" data-act="close">×</button></div>
     <div class="modal-body" id="m-body">${body}</div>${foot ? `<div class="modal-foot">${foot}</div>` : ''}</div></div>`;
 }
@@ -2067,6 +2167,23 @@ function vModal() {
       </div>`,
       `<button type="button" class="btn ghost" data-act="close">Close</button><button type="button" class="btn primary" data-act="login-add">Add login</button>`);
   }
+  if (m.type === 'exinfo') {
+    const c = curSess(), j = c ? Math.min(c.st.step, c.f.length - 1) : -1, cur = c && c.f[j], it = cur && cur.it, e = it && ex(it.exerciseId);
+    if (!e) { S.modal = null; return ''; }
+    const notes = it.notes && it.notes.length ? it.notes : (e.steps || []);
+    const tp = parseTempo(it.tempo), n = setsOf(it), isDone = !!c.st.done[j];
+    return modalShell(`<h2 id="m-title">${esc(e.name)}</h2>`,
+      `${cur.ss ? `<p class="hint">${esc(cur.name)}: do the ${cur.size} exercises back to back, then rest.</p>` : ''}
+      ${volume(it)}
+      ${tp && !holdSecs(it.reps) ? `<p class="hint">Tempo ${esc(tp.text)}: ${tp.phases.map(ph => `${ph.label.toLowerCase()} ${ph.secs} s`).join(', ')}.</p>` : ''}
+      ${diffMeter(diffOf(S.asAthlete, it.exerciseId))}
+      ${e.equipment && e.equipment !== 'None' ? `<div class="info"><div><h3>You need</h3><p>${esc(e.equipment)}</p></div></div>` : ''}
+      ${notes.length ? `<div class="info"><div><h3>What to focus on</h3><ul class="focus">${notes.map(x => `<li><span>${esc(x)}</span></li>`).join('')}</ul></div></div>` : ''}
+      ${e.targets ? `<div class="info"><div><h3>Works</h3><p>${esc(e.targets)}</p></div></div>` : ''}
+      ${e.why ? `<div class="info"><div><h3>Why it matters</h3><p>${esc(e.why)}</p></div></div>` : ''}
+      ${!isDone && n > 1 && !S.guide ? '<div><button type="button" class="btn" data-act="wk-done-close">Mark the whole exercise done</button></div>' : ''}`,
+      '<button type="button" class="btn primary" data-act="close">Back to the exercise</button>', false, 'sheet');
+  }
   if (m.type === 'display') {
     const p = S.prefs;
     const seg = (k, v, label) => `<button type="button" aria-pressed="${p[k] === v}" data-act="pref" data-k="${k}" data-v="${v}">${label}</button>`;
@@ -2109,12 +2226,15 @@ function render() {
   }
   if (window.JE_SPLASH && S.authChecked && (!S.meUser || S.loaded.size >= COLS.length || S.slow || S.failed)) window.JE_SPLASH.ready();
   if (S.route === 'a-session') saveSession();
+  document.documentElement.toggleAttribute('data-focus', S.route === 'a-session' && !!S.aSession && S.prefs.layout !== 'list');
+  const onDot = document.querySelector('.wk-strip .wk-dot.on');
+  if (onDot) { const nav = onDot.closest('.wk-steps'); nav.scrollLeft = onDot.offsetLeft - nav.clientWidth / 2 + onDot.offsetWidth / 2; }
   if (S.wkScroll) {
     S.wkScroll = false;
-    const anchor = document.getElementById('wk-steps'), top = document.querySelector('.top');
+    const anchor = document.getElementById('wk') || document.getElementById('wk-steps'), top = document.querySelector('.top');
     if (anchor) window.scrollTo({ top: Math.max(0, anchor.getBoundingClientRect().top + window.scrollY - (top ? top.getBoundingClientRect().height : 0) - 10) });
   }
-  if (S.tpScroll) { S.tpScroll = false; document.querySelector('.tempo')?.scrollIntoView({ block: 'center' }); }
+  if (S.tpScroll) { S.tpScroll = false; document.querySelector('.tempo')?.scrollIntoView({ block: 'nearest' }); }
   if ((S.aSession && S.aSession.rest) || S.tempo || S.guide) ensureTicker();
   syncWake();
 }
@@ -2445,6 +2565,8 @@ const A = {
     const r = nextAfter(f, st, j);
     S.tempo = null; st.step = r.to; S.wkScroll = true; render();
   },
+  'ex-more': () => { S.modal = { type: 'exinfo' }; render(); },
+  'wk-done-close': () => { S.modal = null; A['wk-done'](); },
   'wk-undo': () => { const st = S.aSession; if (!st) return; st.done[st.step] = false; st.sets[st.step] = 0; render(); },
   'wk-go': el => { const c = curSess(); if (!c) return; goStep(c, Number(el.dataset.i) || 0); },
   'wk-next': () => { const c = curSess(); if (!c) return; goStep(c, c.st.step + 1); },
